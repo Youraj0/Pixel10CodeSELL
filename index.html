@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Google Pixel Discount Code</title>
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+    <!-- Poppins Font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables for easy theme management */
+        :root {
+            --primary-color: #4CAF50; /* Green for success/action */
+            --secondary-color: #007bff; /* Blue for info/tabs */
+            --dark-bg: #121212; /* Very dark background */
+            --dark-card: #1e1e1e; /* Slightly lighter card background */
+            --text-color: #e0e0e0; /* Light gray text */
+            --light-text-color: #a0a0a0; /* Lighter gray for secondary text */
+            --border-color: #333; /* Darker border */
+            --input-bg: #282828; /* Input background */
+            --hover-transition: 0.2s ease-out; /* Smoother, professional transition */
+            --success-message: #66bb6a; /* Lighter green for success messages */
+            --error-message: #ef5350; /* Red for error messages */
+            --button-text-dark: #121212; /* Text color for filled buttons */
+            --shadow-light: rgba(0, 0, 0, 0.2);
+            --shadow-medium: rgba(0, 0, 0, 0.4);
+            --shadow-heavy: rgba(0, 0, 0, 0.6);
+        }
+
+        /* Base styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden; /* Prevent horizontal scroll on mobile */
+        }
+
+        .container {
+            max-width: 600px; /* Adjusted for better content flow */
+            width: 90%;
+            background-color: var(--dark-card);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px var(--shadow-heavy);
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 25px; /* Spacing between main sections */
+        }
+
+        /* Header */
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navigation Buttons (Sell Code | Contact Us) */
+        .navbar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .nav-button {
+            background: none;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all var(--hover-transition);
+            text-decoration: none;
+            flex-grow: 1;
+            text-align: center;
+            max-width: 180px;
+            outline: none;
+            box-shadow: 0 2px 5px var(--shadow-light);
+        }
+
+        .nav-button:hover {
+            background-color: var(--secondary-color);
+            color: var(--button-text-dark);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+        
+        .nav-button.active {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: var(--button-text-dark);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+        /* Tab options for discount codes */
+        .tab-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+        }
+
+        .tab-button {
+            background: none;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 14px 25px;
+            border-radius: 30px; /* More rounded */
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all var(--hover-transition);
+            flex: 1;
+            min-width: 200px; /* Slightly larger minimum width */
+            max-width: 300px;
+            outline: none;
+            box-shadow: 0 2px 5px var(--shadow-light);
+            letter-spacing: 0.3px;
+        }
+
+        .tab-button:hover {
+            background-color: var(--secondary-color);
+            color: var(--button-text-dark);
+            box-shadow: 0 6px 18px rgba(0, 123, 255, 0.45);
+            transform: translateY(-2px); /* Subtle lift */
+        }
+
+        .tab-button.active {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: var(--button-text-dark);
+            box-shadow: 0 6px 18px rgba(0, 123, 255, 0.45);
+            transform: translateY(-1px);
+        }
+        
+        /* Form Section */
+        .form-section {
+            background-color: var(--dark-bg);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 25px;
+            display: none; /* Hidden by default */
+            box-shadow: inset 0 0 15px var(--shadow-light);
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 0.98rem;
+            letter-spacing: 0.2px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: calc(100% - 28px); /* Account for padding + border */
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px; /* Slightly more rounded inputs */
+            background-color: var(--input-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: border-color var(--hover-transition), box-shadow var(--hover-transition);
+            box-shadow: inset 0 1px 3px var(--shadow-light);
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.3), inset 0 1px 3px var(--shadow-light); /* Green focus glow */
+            outline: none;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Submit Button */
+        .submit-button {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background-color: var(--primary-color); /* Solid background by default */
+            border: none; /* No border for solid button */
+            color: var(--button-text-dark);
+            border-radius: 8px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--hover-transition);
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+            margin-top: 20px;
+        }
+
+        .submit-button:hover {
+            background-color: #5cb85c; /* Slightly lighter green on hover */
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.6);
+            transform: translateY(-2px); /* Subtle lift */
+        }
+        
+        .submit-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 10px rgba(76, 175, 80, 0.3);
+        }
+
+        /* Message Display */
+        .message {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+            font-size: 1rem;
+            animation: fadeIn 0.5s forwards;
+            line-height: 1.5;
+            box-shadow: 0 2px 10px var(--shadow-light);
+        }
+
+        .message.success {
+            background-color: rgba(76, 175, 80, 0.15); /* Light green background */
+            color: var(--success-message);
+            border: 1px solid var(--success-message);
+        }
+
+        .message.error {
+            background-color: rgba(239, 83, 80, 0.15); /* Light red background */
+            color: var(--error-message);
+            border: 1px solid var(--error-message);
+        }
+
+        /* Info Bar */
+        .info-bar {
+            background-color: var(--input-bg);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            font-size: 0.9em;
+            text-align: center;
+            color: var(--light-text-color);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design: "Ek Chest" (Single Column) Approach */
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 30px 20px;
+                margin: 15px 0;
+            }
+            h1 {
+                font-size: 1.9rem;
+            }
+            .navbar, .tab-buttons {
+                flex-direction: column;
+                gap: 12px; /* Slightly tighter gap on mobile */
+            }
+            .nav-button, .tab-button {
+                width: 100%;
+                max-width: none;
+                padding: 12px 20px; /* Adjust padding for mobile buttons */
+            }
+            .form-section {
+                padding: 25px;
+            }
+            input[type="text"],
+            input[type="email"],
+            textarea,
+            select {
+                width: calc(100% - 24px); /* Adjust for mobile padding */
+                padding: 12px;
+            }
+            .submit-button {
+                padding: 14px;
+                font-size: 1.05rem;
+            }
+            .message {
+                padding: 15px;
+                font-size: 0.95rem;
+            }
+            .info-bar {
+                padding: 12px 15px;
+                font-size: 0.8em;
+            }
+        }
+        @media (max-width: 480px) {
+             h1 {
+                font-size: 1.6rem;
+                margin-bottom: 20px;
+            }
+            .navbar {
+                margin-bottom: 25px;
+            }
+            .nav-button {
+                font-size: 0.9rem;
+            }
+            .tab-button {
+                font-size: 0.9rem;
+                padding: 10px 15px;
+            }
+            .container {
+                padding: 25px 15px;
+            }
+             label {
+                font-size: 0.9rem;
+            }
+            input[type="text"],
+            input[type="email"],
+            textarea,
+            select {
+                font-size: 0.9rem;
+            }
+            .submit-button {
+                font-size: 1rem;
+            }
+            .message {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Contact Section */
+        #contact-section {
+            display: none; /* Hidden by default */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <a href="#" class="nav-button active" id="sellCodeNav">Sell Code</a>
+            <a href="#" class="nav-button" id="contactUsNav">Contact Us</a>
+            <!-- Removed Admin Login link as per request -->
+        </nav>
+
+        <!-- Sell Code Section -->
+        <section id="sell-code-section">
+            <h1>Sell Your Google Pixel Discount Code</h1>
+
+            <div class="tab-buttons">
+                <button class="tab-button" id="tab15k">Sell ₹15,000 OFF Code (Sell Price: $17 USDT)</button>
+                <button class="tab-button" id="tab13k">Sell ₹13,000 OFF Code (Sell Price: $13 USDT)</button>
+            </div>
+
+            <div class="form-section" id="sellFormSection">
+                <form id="sellCodeForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gmail">Gmail</label>
+                        <input type="email" id="gmail" placeholder="your.email@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="code">Code (जो आप बेच रहे हैं)</label>
+                        <input type="text" id="code" placeholder="Enter your unique discount code" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Select Method</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Ton Wallet USDT">Ton Wallet USDT</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentAddress">Payment Address (जिधर payment चाहिए)</label>
+                        <input type="text" id="paymentAddress" placeholder="UPI ID or Ton Wallet Address" required>
+                    </div>
+                    <button type="submit" class="submit-button">Submit Code</button>
+                    <div class="message" id="submitMessage"></div>
+                </form>
+            </div>
+            <div class="info-bar">
+                Payments usually processed within 10-20 minutes after verification.
+            </div>
+        </section>
+
+        <!-- Contact Us Section -->
+        <section id="contact-section">
+            <h1>Contact Us</h1>
+            <div class="form-section active">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="contactName">Name</label>
+                        <input type="text" id="contactName" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactGmail">Gmail</label>
+                        <input type="email" id="contactGmail" placeholder="your.email@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Message</label>
+                        <textarea id="contactMessage" placeholder="Your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Send Message</button>
+                    <div class="message" id="contactMessageStatus"></div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBBwEovafaZbldpMPy_Bm6ZJ7T5TAK90-g",
+            authDomain: "pixel-code-sell.firebaseapp.com",
+            databaseURL: "https://pixel-code-sell-default-rtdb.firebaseio.com",
+            projectId: "pixel-code-sell",
+            storageBucket: "pixel-code-sell.firebasestorage.app",
+            messagingSenderId: "16011018475",
+            appId: "1:16011018475:web:c266bbe8842d5558e0feae"
+        };
+
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        let selectedOffer = null; // To store selected offer type
+
+        // Get elements for Sell Code section
+        const tab15k = document.getElementById('tab15k');
+        const tab13k = document.getElementById('tab13k');
+        const sellFormSection = document.getElementById('sellFormSection');
+        const sellCodeForm = document.getElementById('sellCodeForm');
+        const submitMessage = document.getElementById('submitMessage');
+
+        // Get elements for Navigation and Sections
+        const sellCodeNav = document.getElementById('sellCodeNav');
+        const contactUsNav = document.getElementById('contactUsNav');
+        const sellCodeSection = document.getElementById('sell-code-section');
+        const contactSection = document.getElementById('contact-section');
+        
+        // Get elements for Contact Us form
+        const contactForm = document.getElementById('contactForm');
+        const contactMessageStatus = document.getElementById('contactMessageStatus');
+
+        // Function to generate a unique ID for each code submission
+        function generateUniqueId() {
+            return 'CODE_' + Math.random().toString(36).substr(2, 9).toUpperCase();
+        }
+
+        // --- Event Listeners for Sell Code Section ---
+
+        // Tab selection logic
+        tab15k.addEventListener('click', () => {
+            tab15k.classList.add('active');
+            tab13k.classList.remove('active');
+            sellFormSection.classList.add('active');
+            selectedOffer = '15k_OFF';
+            submitMessage.style.display = 'none'; // Hide previous message
+        });
+
+        tab13k.addEventListener('click', () => {
+            tab13k.classList.add('active');
+            tab15k.classList.remove('active');
+            sellFormSection.classList.add('active');
+            selectedOffer = '13k_OFF';
+            submitMessage.style.display = 'none'; // Hide previous message
+        });
+
+        // Form submission for selling codes
+        sellCodeForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!selectedOffer) {
+                submitMessage.textContent = "Please select a discount offer first.";
+                submitMessage.className = 'message error';
+                submitMessage.style.display = 'block';
+                return;
+            }
+
+            const name = document.getElementById('name').value.trim();
+            const gmail = document.getElementById('gmail').value.trim();
+            const code = document.getElementById('code').value.trim();
+            const paymentMethod = document.getElementById('paymentMethod').value;
+            const paymentAddress = document.getElementById('paymentAddress').value.trim();
+            
+            // Basic validation
+            if (!name || !gmail || !code || !paymentMethod || !paymentAddress) {
+                submitMessage.textContent = "Please fill in all required fields.";
+                submitMessage.className = 'message error';
+                submitMessage.style.display = 'block';
+                return;
+            }
+            if (!/\S+@\S+\.\S+/.test(gmail)) { // Simple email regex
+                submitMessage.textContent = "Please enter a valid Gmail address.";
+                submitMessage.className = 'message error';
+                submitMessage.style.display = 'block';
+                return;
+            }
+
+            const uniqueId = generateUniqueId();
+            const sellPrice = selectedOffer === '15k_OFF' ? '$17 USDT' : '$13 USDT';
+
+            try {
+                await database.ref('discount_codes/' + uniqueId).set({
+                    uniqueId: uniqueId,
+                    name: name,
+                    gmail: gmail,
+                    code: code,
+                    offer: selectedOffer === '15k_OFF' ? '₹15,000 OFF' : '₹13,000 OFF',
+                    sellPrice: sellPrice,
+                    paymentMethod: paymentMethod,
+                    paymentAddress: paymentAddress,
+                    timestamp: new Date().toISOString(),
+                    status: 'Pending' // Initial status
+                });
+
+                submitMessage.textContent = `Thank you! Your code (${uniqueId}) is submitted. Payment will be verified and processed within 10-20 minutes.`;
+                submitMessage.className = 'message success';
+                submitMessage.style.display = 'block';
+                
+                // Reset form and tabs
+                sellCodeForm.reset();
+                tab15k.classList.remove('active');
+                tab13k.classList.remove('active');
+                sellFormSection.classList.remove('active');
+                selectedOffer = null; // Clear selected offer
+            } catch (error) {
+                console.error("Error submitting code:", error);
+                submitMessage.textContent = "Error submitting code. Please try again later.";
+                submitMessage.className = 'message error';
+                submitMessage.style.display = 'block';
+            }
+        });
+
+        // --- Navigation Logic ---
+
+        // Show Sell Code section
+        sellCodeNav.addEventListener('click', (e) => {
+            e.preventDefault();
+            sellCodeSection.style.display = 'block';
+            contactSection.style.display = 'none';
+            sellCodeNav.classList.add('active');
+            contactUsNav.classList.remove('active');
+            // Ensure form is hidden if no tab is selected
+            if (!selectedOffer) {
+                sellFormSection.classList.remove('active');
+            }
+        });
+
+        // Show Contact Us section
+        contactUsNav.addEventListener('click', (e) => {
+            e.preventDefault();
+            sellCodeSection.style.display = 'none';
+            contactSection.style.display = 'block';
+            contactUsNav.classList.add('active');
+            sellCodeNav.classList.remove('active');
+            contactMessageStatus.style.display = 'none'; // Hide previous message
+        });
+
+        // --- Event Listeners for Contact Us Section ---
+
+        // Contact Form submission
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const contactName = document.getElementById('contactName').value.trim();
+            const contactGmail = document.getElementById('contactGmail').value.trim();
+            const contactMsg = document.getElementById('contactMessage').value.trim();
+
+            if (!contactName || !contactGmail || !contactMsg) {
+                contactMessageStatus.textContent = "Please fill in all fields.";
+                contactMessageStatus.className = 'message error';
+                contactMessageStatus.style.display = 'block';
+                return;
+            }
+             if (!/\S+@\S+\.\S+/.test(contactGmail)) { // Simple email regex
+                contactMessageStatus.textContent = "Please enter a valid Gmail address.";
+                contactMessageStatus.className = 'message error';
+                contactMessageStatus.style.display = 'block';
+                return;
+            }
+
+            try {
+                await database.ref('contact_messages').push({
+                    name: contactName,
+                    gmail: contactGmail,
+                    message: contactMsg,
+                    timestamp: new Date().toISOString()
+                });
+
+                contactMessageStatus.textContent = "Thank you for your message! We will get back to you shortly.";
+                contactMessageStatus.className = 'message success';
+                contactMessageStatus.style.display = 'block';
+                contactForm.reset();
+            } catch (error) {
+                console.error("Error sending contact message:", error);
+                contactMessageStatus.textContent = "Error sending message. Please try again later.";
+                contactMessageStatus.className = 'message error';
+                contactMessageStatus.style.display = 'block';
+            }
+        });
+
+        // Initialize display on load (show Sell Code section by default)
+        document.addEventListener('DOMContentLoaded', () => {
+            sellCodeSection.style.display = 'block';
+            contactSection.style.display = 'none';
+            sellCodeNav.classList.add('active'); // Ensure Sell Code is active on load
+            sellFormSection.classList.remove('active'); // Hide form until a tab is selected
+        });
+
+    </script>
+</body>
+</html>
